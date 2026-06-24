@@ -1,0 +1,59 @@
+# ============================================================================
+# NEXUS default configuration.
+#
+# This file ships with the application and is treated as READ-ONLY. User
+# overrides belong in ``user_settings.yaml`` (created automatically on first
+# run). Anything present in the user file overrides the matching key here.
+#
+# Values are validated by pydantic models in ``core.config`` — adding an
+# unknown key or a value of the wrong type will raise a ConfigError at startup.
+# ============================================================================
+
+app:
+  language: en
+  # Theme id: "dark" | "light" | "ultra"
+  theme: dark
+  # Accent palette name. See core.theme.PALETTES for the canonical list.
+  accent: cyan
+  # Window behaviour
+  start_minimized: false
+  always_on_top: false
+  frameless: true
+
+gui:
+  # Refresh rate for HUD animations, in frames per second.
+  animation_fps: 30
+  # Opacity of the main window shell (0.0 - 1.0).
+  window_opacity: 0.96
+  # Show the boot splash overlay.
+  show_splash: true
+  # Persist panel layout (drag & drop order) between runs.
+  remember_layout: true
+
+system:
+  # Seconds between hardware sensor polls.
+  poll_interval_sec: 1.5
+  # Emit GPU telemetry even on systems without an NVIDIA GPU (reports N/A).
+  report_gpu_unavailable: true
+
+network:
+  # Per-request timeout for external providers, in seconds.
+  timeout_sec: 8
+  # Number of automatic retries on transient failure.
+  retries: 2
+  # User-Agent header sent to providers.
+  user_agent: "NEXUS/0.1 (+https://nexus.local)"
+
+weather:
+  # Open-Meteo weather code interpretation uses metric by default.
+  units: metric
+  # Allow geolocation lookup via ip-api.com when no coords are configured.
+  auto_locate: true
+  # Override coordinates (lat, lon). Leave null to use auto-locate.
+  latitude: null
+  longitude: null
+
+logging:
+  level: INFO
+  # Retain rotated logs for this long.
+  retention: "14 days"
